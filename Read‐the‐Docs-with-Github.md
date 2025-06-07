@@ -20,7 +20,7 @@ pacman -S mingw-w64-x86_64-gtk2
 
 # For Linux
 sudo apt-get update
-sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2 texlive-xetex latexmk
+sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2 texlive-full
 ```
 
 4、安装项目所需依赖，预览效果。
