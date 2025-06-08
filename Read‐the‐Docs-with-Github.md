@@ -20,10 +20,26 @@ pacman -S mingw-w64-x86_64-gtk2
 
 # For Linux
 sudo apt-get update
-sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2 texlive-full
+sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2
 ```
 
-4、安装项目所需依赖，预览效果。
+4、安装 [TeX Live](https://www.tug.org/texlive/quickinstall.html)。
+
+```bash
+wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+tar -xvzf install-tl-unx.tar.gz
+cd install-tl-*
+
+sudo ./install-tl
+# <Enter Command>: I
+
+echo 'export PATH=/usr/local/texlive/2025/bin/x86_64-linux:$PATH' >> ~/.bashrc
+echo 'export MANPATH=/usr/local/texlive/2025/texmf-dist/doc/man:$MANPATH' >> ~/.bashrc
+echo 'export INFOPATH=/usr/local/texlive/2025/texmf-dist/doc/info:$INFOPATH' >> ~/.bashrc
+source ~/.bashrc
+```
+
+5、安装项目所需依赖，预览效果。
 
 ```bash
 # Python 版本号：3.12.6
@@ -34,13 +50,13 @@ pip install -r requirements.txt
 make html
 ```
 
-5、提交 `notebook` 仓库的修改到 Github。
+6、提交 `notebook` 仓库的修改到 Github。
 
 ```bash
 git add . && git commit -m "v1.0.0" && git pull && git push
 ```
 
-6、登录 [Readthedocs](https://readthedocs.org/) 导入刚刚新建的 Github 项目 `notebook`，构建完成后方可阅读文档。
+7、登录 [Readthedocs](https://readthedocs.org/) 导入刚刚新建的 Github 项目 `notebook`，构建完成后方可阅读文档。
 
 # 撰写文档
 
