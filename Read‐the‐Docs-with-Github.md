@@ -37,6 +37,8 @@ echo 'export PATH=/usr/local/texlive/2025/bin/x86_64-linux:$PATH' >> ~/.bashrc
 echo 'export MANPATH=/usr/local/texlive/2025/texmf-dist/doc/man:$MANPATH' >> ~/.bashrc
 echo 'export INFOPATH=/usr/local/texlive/2025/texmf-dist/doc/info:$INFOPATH' >> ~/.bashrc
 source ~/.bashrc
+
+sudo cpan -i File::HomeDir
 ```
 
 5、安装项目所需依赖，预览效果。
