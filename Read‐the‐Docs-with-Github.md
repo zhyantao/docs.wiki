@@ -44,10 +44,17 @@ sudo cpan -i File::HomeDir
 5、安装项目所需依赖，预览效果。
 
 ```bash
-# Python 版本号：3.12.6
 cd notebook
+
+# 升级 nodejs 并安装依赖
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+nvm install --lts
+nvm use --lts
 npm install
+
+# Python 版本号：3.12.6
 pip install -r requirements.txt
+
 # export PATH=~/.local/bin:$PATH
 make html
 ```
