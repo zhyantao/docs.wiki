@@ -11,7 +11,7 @@ git clone https://github.com/<your_github_username>/notebook.git
 
 2、将 [源代码压缩包](https://github.com/zhyantao/getstarted/archive/refs/heads/master.zip) 解压后，把压缩包中的内容全部复制到 `notebook` 文件夹中。
 
-3、安装 Cairo 依赖（Windows 用户需提前下载 [MSYS2](./docs/cli/msys2.md)）。
+3、安装依赖（Windows 用户需提前下载 [MSYS2](./docs/cli/msys2.md)）。
 
 ```bash
 # For Windows
@@ -21,6 +21,9 @@ pacman -S mingw-w64-x86_64-gtk2
 # For Linux
 sudo apt-get update
 sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2
+
+# For macOS
+brew install graphviz
 ```
 
 4、安装 [TeX Live](https://www.tug.org/texlive/quickinstall.html)。
