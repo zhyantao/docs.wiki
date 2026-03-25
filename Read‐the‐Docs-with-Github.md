@@ -28,6 +28,8 @@ brew install graphviz
 
 4、安装 [TeX Live](https://www.tug.org/texlive/quickinstall.html)。
 
+Unix:
+
 ```bash
 wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
 tar -xvzf install-tl-unx.tar.gz
@@ -42,6 +44,12 @@ echo 'export INFOPATH=/usr/local/texlive/2025/texmf-dist/doc/info:$INFOPATH' >> 
 source ~/.bashrc
 
 sudo cpan -i File::HomeDir
+```
+
+macOS:
+
+```bash
+brew install --cask mactex-no-gui
 ```
 
 5、安装项目所需依赖，预览效果。
