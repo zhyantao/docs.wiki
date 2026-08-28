@@ -3,91 +3,161 @@
 
 # 环境部署
 
-1、在 Github 上创建仓库（仓库名以 `notebook` 为例），创建完成后，克隆 `notebook` 到本地。
+项目使用 Python 3.10.14。建议在独立虚拟环境中安装依赖，避免污染系统 Python。
+
+## 1. 准备仓库
+
+在 GitHub 上创建仓库（以下以 `notebook` 为例），然后克隆到本地：
 
 ```bash
 git clone https://github.com/<your_github_username>/notebook.git
 ```
 
-2、将 [源代码压缩包](https://github.com/zhyantao/getstarted/archive/refs/heads/master.zip) 解压后，把压缩包中的内容全部复制到 `notebook` 文件夹中。
+将[源代码压缩包](https://github.com/zhyantao/getstarted/archive/refs/heads/master.zip)解压，并把其中的全部内容复制到 `notebook` 文件夹。
 
-3、安装依赖（Windows 用户需提前下载 [MSYS2](./docs/cli/msys2.md)）。
+## 2. 安装系统依赖
+
+### Windows
+
+先安装 [MSYS2](./docs/cli/msys2.md)，然后在 MSYS2 MinGW 64-bit 终端中执行：
 
 ```bash
-# For Windows
 pacman -Syu
-pacman -S mingw-w64-x86_64-gtk2
-
-# For Linux
-sudo apt-get update
-sudo apt-get install libcairo2 libcairo2-dev chinese* language-pack-zh* woff2
-
-# For macOS
-brew install graphviz
+pacman -S --needed mingw-w64-x86_64-cairo mingw-w64-x86_64-gtk2 \
+  mingw-w64-x86_64-graphviz mingw-w64-x86_64-openjdk
 ```
 
-4、安装 [TeX Live](https://www.tug.org/texlive/quickinstall.html)。
-
-Unix:
+### Linux（Ubuntu/Debian）
 
 ```bash
-wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+sudo apt-get update
+sudo apt-get install -y libcairo2 libcairo2-dev pkg-config graphviz default-jre \
+  fonts-noto-cjk language-pack-zh-hans woff2
+```
+
+### macOS
+
+安装 Xcode Command Line Tools（如已安装可跳过）：
+
+```bash
+xcode-select --install
+```
+
+使用 Homebrew 安装 Cairo、Graphviz、Java 和 Python 版本管理工具：
+
+```bash
+brew update
+brew install cairo graphviz openjdk@17 pkg-config pyenv
+
+sudo ln -sfn "$(brew --prefix openjdk@17)/libexec/openjdk.jdk" \
+  /Library/Java/JavaVirtualMachines/openjdk-17.jdk
+
+pyenv install -s 3.10.14
+pyenv local 3.10.14
+```
+
+如果 `pyenv` 命令不可用，请按照 `brew info pyenv` 的提示完成 shell 初始化，然后重新打开终端。
+
+## 3. 安装 TeX Live
+
+### Linux
+
+```bash
+wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
 tar -xvzf install-tl-unx.tar.gz
 cd install-tl-*
 
 sudo ./install-tl
-# <Enter Command>: I
-
-echo 'export PATH=/usr/local/texlive/2025/bin/x86_64-linux:$PATH' >> ~/.bashrc
-echo 'export MANPATH=/usr/local/texlive/2025/texmf-dist/doc/man:$MANPATH' >> ~/.bashrc
-echo 'export INFOPATH=/usr/local/texlive/2025/texmf-dist/doc/info:$INFOPATH' >> ~/.bashrc
-source ~/.bashrc
+# 在 <Enter Command> 提示后输入 I
 
 sudo cpan -i File::HomeDir
 ```
 
-macOS:
+安装完成后，按照安装程序输出的实际目录，将 TeX Live 的 `bin`、手册和信息页路径加入 `~/.bashrc`。
+
+### macOS
 
 ```bash
 brew install --cask mactex-no-gui
 ```
 
-5、安装项目所需依赖，预览效果。
+安装后重新打开终端，并确认 TeX Live 已加入环境变量：
+
+```bash
+export PATH="/Library/TeX/texbin:$PATH"
+```
+
+如需永久生效，将上述 `export` 命令加入 `~/.zshrc`。
+
+Windows 用户可通过 [TeX Live 安装指南](https://www.tug.org/texlive/quickinstall.html)安装。
+
+## 4. 安装 Node.js 和项目依赖
+
+安装 Node.js 的当前 LTS 版本。macOS 用户可以使用 Homebrew：
+
+```bash
+brew install node
+```
+
+确认 `node` 和 `npm` 可用后，进入项目目录安装依赖：
 
 ```bash
 cd notebook
-
-# 升级 nodejs 并安装依赖
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
-nvm install --lts
-nvm use --lts
 npm install
+```
 
-# Python 版本号：3.12.6
-pip install -r requirements.txt
+## 5. 创建 Python 虚拟环境
 
-# export PATH=~/.local/bin:$PATH
+Linux 和 macOS：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Windows PowerShell：
+
+```powershell
+py -3.10 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+确认当前解释器版本为 Python 3.10.14：
+
+```bash
+python --version
+```
+
+## 6. 构建并预览文档
+
+```bash
 make html
 ```
 
-6、提交 `notebook` 仓库的修改到 Github。
+构建结果位于 `build/html/index.html`，使用浏览器打开即可预览。
+
+## 7. 提交修改
 
 ```bash
-git add . && git commit -m "v1.0.0" && git pull && git push
+git add .
+git commit -m "v1.0.0"
+git pull --rebase
+git push
 ```
 
-7、登录 [Readthedocs](https://readthedocs.org/) 导入刚刚新建的 Github 项目 `notebook`，构建完成后方可阅读文档。
+登录 [Read the Docs](https://readthedocs.org/)，导入刚创建的 GitHub 项目 `notebook`。构建完成后即可在线阅读文档。
 
 # 撰写文档
 
-1、把需要发表的文档放在 `notebook/docs` 文件夹中（写作格式可以是 `Markdown` 或者 `reStructuredText` ）
-
-2、打开命令行，并切换到 `notebook` 目录下，输入 `make html`
-
-3、打开 `notebook/build/html/index.html` 预览效果，确认无误后提交代码到 Github 仓库
-
-4、重新打开 [Readthedocs](https://readthedocs.org/) 文档的网址，查看新发表的博客（有延迟，可能需要等待）。
+1. 将文章放入 `notebook/docs`，格式可以是 Markdown 或 reStructuredText。
+2. 在 `notebook` 目录运行 `make html`。
+3. 打开 `notebook/build/html/index.html` 检查构建结果，确认无误后提交代码。
+4. 等待 Read the Docs 完成新构建后查看在线文档。
 
 # 注意事项
 
-在 `notebook/docs` 下的添加新文章后需要在 `notebook/docs/index.md` 中添加一条记录。
+在 `notebook/docs` 下添加文章后，需要在 `notebook/docs/index.md` 中添加对应记录。
