@@ -1,11 +1,11 @@
 [![Documentation Status](https://readthedocs.org/projects/getstarted/badge)](https://readthedocs.org/projects/getstarted/builds)
 [![GitHub Release](https://img.shields.io/github/v/release/zhyantao/getstarted)](https://github.com/zhyantao/getstarted/releases)
 
-# 环境部署
+# 1. 环境部署
 
 项目使用 Python 3.10.14。建议在独立虚拟环境中安装依赖，避免污染系统 Python。
 
-## 1. 准备仓库
+## 1.1. 准备仓库
 
 在 GitHub 上创建仓库（以下以 `notebook` 为例），然后克隆到本地：
 
@@ -15,9 +15,9 @@ git clone https://github.com/<your_github_username>/notebook.git
 
 将[源代码压缩包](https://github.com/zhyantao/getstarted/archive/refs/heads/master.zip)解压，并把其中的全部内容复制到 `notebook` 文件夹。
 
-## 2. 安装系统依赖
+## 1.2. 安装系统依赖
 
-### Windows
+### 1.2.1. Windows
 
 先安装 [MSYS2](./docs/cli/msys2.md)，然后在 MSYS2 MinGW 64-bit 终端中执行：
 
@@ -27,7 +27,7 @@ pacman -S --needed mingw-w64-x86_64-cairo mingw-w64-x86_64-gtk2 \
   mingw-w64-x86_64-graphviz mingw-w64-x86_64-openjdk
 ```
 
-### Linux（Ubuntu/Debian）
+### 1.2.2. Linux（Ubuntu/Debian）
 
 ```bash
 sudo apt-get update
@@ -35,7 +35,7 @@ sudo apt-get install -y libcairo2 libcairo2-dev pkg-config graphviz default-jre 
   fonts-noto-cjk language-pack-zh-hans woff2
 ```
 
-### macOS
+### 1.2.3. macOS
 
 安装 Xcode Command Line Tools（如已安装可跳过）：
 
@@ -58,9 +58,9 @@ pyenv local 3.10.14
 
 如果 `pyenv` 命令不可用，请按照 `brew info pyenv` 的提示完成 shell 初始化，然后重新打开终端。
 
-## 3. 安装 TeX Live
+## 1.3. 安装 TeX Live
 
-### Linux
+### 1.3.1. Linux
 
 ```bash
 wget https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
@@ -75,7 +75,7 @@ sudo cpan -i File::HomeDir
 
 安装完成后，按照安装程序输出的实际目录，将 TeX Live 的 `bin`、手册和信息页路径加入 `~/.bashrc`。
 
-### macOS
+### 1.3.2. macOS
 
 ```bash
 brew install --cask mactex-no-gui
@@ -91,7 +91,7 @@ export PATH="/Library/TeX/texbin:$PATH"
 
 Windows 用户可通过 [TeX Live 安装指南](https://www.tug.org/texlive/quickinstall.html)安装。
 
-## 4. 安装 Node.js 和项目依赖
+## 1.4. 安装 Node.js 和项目依赖
 
 安装 Node.js 的当前 LTS 版本。macOS 用户可以使用 Homebrew：
 
@@ -106,7 +106,7 @@ cd notebook
 npm install
 ```
 
-## 5. 创建 Python 虚拟环境
+## 1.5. 创建 Python 虚拟环境
 
 Linux 和 macOS：
 
@@ -132,7 +132,7 @@ python -m pip install -r requirements.txt
 python --version
 ```
 
-## 6. 构建并预览文档
+## 1.6. 构建并预览文档
 
 ```bash
 make html
@@ -140,7 +140,7 @@ make html
 
 构建结果位于 `build/html/index.html`，使用浏览器打开即可预览。
 
-## 7. 提交修改
+## 1.7. 提交修改
 
 ```bash
 git add .
@@ -151,13 +151,13 @@ git push
 
 登录 [Read the Docs](https://readthedocs.org/)，导入刚创建的 GitHub 项目 `notebook`。构建完成后即可在线阅读文档。
 
-# 撰写文档
+# 2. 撰写文档
 
 1. 将文章放入 `notebook/docs`，格式可以是 Markdown 或 reStructuredText。
 2. 在 `notebook` 目录运行 `make html`。
 3. 打开 `notebook/build/html/index.html` 检查构建结果，确认无误后提交代码。
 4. 等待 Read the Docs 完成新构建后查看在线文档。
 
-# 注意事项
+# 3. 注意事项
 
 在 `notebook/docs` 下添加文章后，需要在 `notebook/docs/index.md` 中添加对应记录。
